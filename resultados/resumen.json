@@ -1,6 +1,6 @@
 {
   "actualizado": "2026-11-30",
-  "ultimo_dato": "2026-11-30",
+  "ultimo_dato": "2026-11-27",
   "oferta": {
     "precio_oferta": 83.0,
     "acciones_ofrecidas": 980000000,
@@ -34,7 +34,7 @@
     "recaudo_oferta_musd": 81340.0
   },
   "desde_el_debut": {
-    "sesiones": 7,
+    "sesiones": 6,
     "serie": [
       {
         "fecha": "2026-11-19",
@@ -77,25 +77,18 @@
         "vs_primer_cierre": -0.05444,
         "mercado": -0.01292,
         "pares_mediana": -0.02749
-      },
-      {
-        "fecha": "2026-11-30",
-        "vs_oferta": 0.19096,
-        "vs_primer_cierre": 0.01728,
-        "mercado": -0.00563,
-        "pares_mediana": -0.02101
       }
     ],
-    "sesiones_sobre_oferta": 5,
+    "sesiones_sobre_oferta": 4,
     "ultimo": {
-      "fecha": "2026-11-30",
-      "vs_oferta": 0.19096,
-      "vs_primer_cierre": 0.01728,
-      "mercado": -0.00563,
-      "pares_mediana": -0.02101
+      "fecha": "2026-11-27",
+      "vs_oferta": 0.10699,
+      "vs_primer_cierre": -0.05444,
+      "mercado": -0.01292,
+      "pares_mediana": -0.02749
     },
     "min_vs_oferta": -0.01313,
-    "max_vs_oferta": 0.19096
+    "max_vs_oferta": 0.17072
   },
   "recorrido": {
     "primer_minuto": "11:48",
@@ -661,15 +654,15 @@
     ]
   },
   "beta": {
-    "n": 6,
+    "n": 5,
     "nota": "menos de 20 sesiones: todavía no se estima"
   },
   "correlaciones": {
-    "n": 6,
+    "n": 5,
     "nota": "menos de 20 sesiones"
   },
   "garch": {
-    "n": 6,
+    "n": 5,
     "nota": "menos de 120 sesiones: un GARCH(1,1) no se estima con tan poca historia"
   },
   "factores": {
