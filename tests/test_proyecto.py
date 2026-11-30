@@ -156,3 +156,13 @@ def test_desde_el_debut():
     assert r["ultimo"]["vs_oferta"] == pytest.approx(0.10)
     assert r["ultimo"]["vs_primer_cierre"] == pytest.approx(11 / 12 - 1, abs=1e-5)
     assert r["ultimo"]["mercado"] == pytest.approx(-0.01)
+
+
+def test_quita_la_sesion_en_curso():
+    sys.path.insert(0, str(pathlib.Path(__file__).resolve().parents[1] / "analisis"))
+    import correr
+    d = pd.DataFrame({"fecha": pd.to_datetime(["2026-11-27", "2026-11-30"])})
+    antes = pd.Timestamp("2026-11-30 11:00", tz="America/New_York")
+    despues = pd.Timestamp("2026-11-30 17:00", tz="America/New_York")
+    assert len(correr.sesiones_cerradas(d, "fecha", antes)) == 1
+    assert len(correr.sesiones_cerradas(d, "fecha", despues)) == 2

@@ -12,9 +12,20 @@ RAIZ = pathlib.Path(__file__).resolve().parents[1]
 DATOS, SALIDA = RAIZ / "datos", RAIZ / "resultados"
 
 
+def sesiones_cerradas(d: pd.DataFrame, col: str, ahora=None) -> pd.DataFrame:
+    """Quita la sesión en curso: si el flujo corre antes del cierre de Nueva York (16:15), el dato de hoy es parcial."""
+    ahora = ahora or pd.Timestamp.now(tz="America/New_York")
+    if ahora.hour * 60 + ahora.minute >= 16 * 60 + 15:
+        return d
+    hoy = ahora.tz_localize(None).normalize()
+    f = pd.to_datetime(d[col])
+    f = f.dt.tz_convert("America/New_York").dt.tz_localize(None) if f.dt.tz is not None else f
+    return d[f.dt.normalize() < hoy]
+
+
 def main():
     of = oferta.cargar()
-    diarios = pd.read_parquet(DATOS / "diarios.parquet")
+    diarios = sesiones_cerradas(pd.read_parquet(DATOS / "diarios.parquet"), "fecha")
     r = riesgo.retornos(diarios)
     out = {"actualizado": dt.date.today().isoformat(), "ultimo_dato": str(pd.to_datetime(diarios["fecha"]).max().date()),
            "oferta": {k: of[k] for k in ("precio_oferta", "acciones_ofrecidas", "acciones_primarias", "acciones_secundarias",
@@ -26,7 +37,7 @@ def main():
         out["oferta"]["comision_bancos_pct"] = of["descuento_por_accion"] / of["precio_oferta"]
     ruta_i = DATOS / "intradia_1m.parquet"
     if ruta_i.exists():
-        intr = pd.read_parquet(ruta_i)
+        intr = sesiones_cerradas(pd.read_parquet(ruta_i), "hora")
         out["recorrido"] = debut.recorrido(intr, of)
         vr = riesgo.vol_realizada(intr)
         out["vol_realizada"] = vr.to_dict("records")
