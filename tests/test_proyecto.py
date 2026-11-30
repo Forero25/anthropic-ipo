@@ -145,3 +145,14 @@ def test_ritter_tabla1_y_comparacion():
                           {"precio_oferta": 10.0, "acciones_ofrecidas": 9_000_000_000}, {"fuente": "x", "filas": f})
     assert c["anios_con_mas_dinero_en_la_mesa_que_ant"] == [2024, 2025]
     assert c["anios_con_mas_recaudo_que_ant"] == [2025] and c["percentil_ant_entre_medias_anuales"] == 1.0
+
+
+def test_desde_el_debut():
+    d = diarios_sinteticos()
+    extra = pd.DataFrame([dict(fecha=pd.Timestamp("2026-11-20"), ticker="ANT", open=12, high=12, low=11, close=11.0, adj_close=11.0, volume=1),
+                          dict(fecha=pd.Timestamp("2026-11-20"), ticker="QQQ", open=98, high=99, low=97, close=99.0, adj_close=99.0, volume=1)])
+    r = debut.desde_el_debut(pd.concat([d, extra], ignore_index=True), OF, pares=())
+    assert r["sesiones"] == 2 and r["sesiones_sobre_oferta"] == 2
+    assert r["ultimo"]["vs_oferta"] == pytest.approx(0.10)
+    assert r["ultimo"]["vs_primer_cierre"] == pytest.approx(11 / 12 - 1, abs=1e-5)
+    assert r["ultimo"]["mercado"] == pytest.approx(-0.01)

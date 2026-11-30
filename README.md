@@ -9,6 +9,7 @@ Anthropic, la empresa que desarrolla Claude, empezó a cotizar en el Nasdaq el 1
 | Oferta | ¿A qué precio y cuántas acciones? | Lectura del prospecto final (424B4) en SEC EDGAR, cruzada con la prensa | Corre en cada actualización |
 | Primer día | ¿Cuánto subió desde el precio de oferta? | Retorno del primer día, prima de apertura, retorno ajustado por el Nasdaq-100, dinero dejado sobre la mesa (Ritter, 1991; Loughran y Ritter, 2004) | Corre en cada actualización |
 | Recorrido intradía | ¿Cuándo hizo máximos y mínimos? | Precios de 1 minuto, VWAP | Corre en cada actualización |
+| Desde el debut | ¿Cómo le ha ido después del primer día? | Retorno acumulado sesión a sesión frente al precio de oferta y al primer cierre, comparado con el Nasdaq-100 y la mediana de seis pares | Corre en cada actualización |
 | Riesgo | ¿Cuánto se mueve y con qué? | Volatilidad realizada con retornos de 5 minutos; beta frente al Nasdaq-100 con errores robustos; correlaciones con NVDA, MSFT, GOOGL, AMZN, META y ORCL | La beta se estima desde 20 sesiones |
 | Volatilidad condicional | ¿La volatilidad persiste? | GARCH(1,1) con errores t | Desde 120 sesiones |
 | Factores | ¿Es solo mercado o también tamaño, valor y momentum? | Fama-French de cinco factores más momentum | Desde 60 sesiones con factores publicados |

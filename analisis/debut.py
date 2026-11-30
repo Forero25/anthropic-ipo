@@ -56,3 +56,32 @@ def recorrido(intradia: pd.DataFrame, oferta: dict) -> dict:
         "serie_vs_oferta": [{"hora": str(pd.Timestamp(h).time())[:5], "r": round(float(c) / oferta["precio_oferta"] - 1, 5)}
                             for h, c in zip(d["hora"], d["close"])][::5],
     }
+
+
+def desde_el_debut(diarios: pd.DataFrame, oferta: dict, mercado="QQQ",
+                   pares=("NVDA", "MSFT", "GOOGL", "AMZN", "META", "ORCL")) -> dict:
+    """Recorrido sesión a sesión desde el debut, como retornos acumulados (no se publican precios).
+
+    - ANT frente al precio de oferta y frente al cierre del primer día;
+    - el Nasdaq-100 (QQQ) y la mediana de los pares, acumulados desde el cierre anterior al debut, para comparar
+      con lo que hizo el mercado en las mismas sesiones.
+    """
+    fecha = pd.Timestamp(oferta["fecha_debut"])
+    p = diarios.pivot_table(index=pd.to_datetime(diarios["fecha"]).dt.normalize(), columns="ticker", values="adj_close").sort_index()
+    c = diarios[diarios["ticker"] == oferta["ticker"]].assign(fecha=lambda x: pd.to_datetime(x["fecha"]).dt.normalize())
+    c = c.set_index("fecha")["close"].sort_index().loc[fecha:]
+    if c.empty:
+        return {}
+    previo = p.loc[:fecha - pd.Timedelta(days=1)].iloc[-1]
+    serie = []
+    for f, cierre in c.items():
+        m = p.loc[f]
+        pares_ret = [float(m[t] / previo[t] - 1) for t in pares if t in p and pd.notna(m.get(t)) and pd.notna(previo.get(t))]
+        serie.append({"fecha": str(f.date()), "vs_oferta": round(float(cierre / oferta["precio_oferta"] - 1), 5),
+                      "vs_primer_cierre": round(float(cierre / c.iloc[0] - 1), 5),
+                      "mercado": round(float(m[mercado] / previo[mercado] - 1), 5) if mercado in p else None,
+                      "pares_mediana": round(float(np.median(pares_ret)), 5) if pares_ret else None})
+    ult = serie[-1]
+    return {"sesiones": len(serie), "serie": serie,
+            "sesiones_sobre_oferta": int(sum(s["vs_oferta"] > 0 for s in serie)),
+            "ultimo": ult, "min_vs_oferta": min(s["vs_oferta"] for s in serie), "max_vs_oferta": max(s["vs_oferta"] for s in serie)}

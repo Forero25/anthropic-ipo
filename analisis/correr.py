@@ -20,7 +20,8 @@ def main():
            "oferta": {k: of[k] for k in ("precio_oferta", "acciones_ofrecidas", "acciones_primarias", "acciones_secundarias",
                                           "descuento_por_accion", "ingresos_anthropic_antes_gastos", "opcion_sobreasignacion",
                                           "rango_indicativo", "fecha_debut", "url", "verificado") if k in of},
-           "debut": debut.resumen(diarios, of)}
+           "debut": debut.resumen(diarios, of),
+           "desde_el_debut": debut.desde_el_debut(diarios, of)}
     if "descuento_por_accion" in of:
         out["oferta"]["comision_bancos_pct"] = of["descuento_por_accion"] / of["precio_oferta"]
     ruta_i = DATOS / "intradia_1m.parquet"
