@@ -41,6 +41,7 @@ def main():
         out["recorrido"] = debut.recorrido(intr, of)
         vr = riesgo.vol_realizada(intr)
         out["vol_realizada"] = vr.to_dict("records")
+        out["vol_realizada_mercado"] = riesgo.vol_realizada(intr, ticker="QQQ").to_dict("records")
     ruta_r = SALIDA / "ritter_tabla1.json"
     if ruta_r.exists():
         out["historia"] = historia.comparar(out["debut"], of, json.loads(ruta_r.read_text()))
