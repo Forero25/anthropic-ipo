@@ -1,6 +1,6 @@
 {
-  "actualizado": "2026-12-01",
-  "ultimo_dato": "2026-11-30",
+  "actualizado": "2026-12-02",
+  "ultimo_dato": "2026-12-01",
   "oferta": {
     "precio_oferta": 83.0,
     "acciones_ofrecidas": 980000000,
@@ -34,7 +34,7 @@
     "recaudo_oferta_musd": 81340.0
   },
   "desde_el_debut": {
-    "sesiones": 7,
+    "sesiones": 8,
     "serie": [
       {
         "fecha": "2026-11-19",
@@ -84,18 +84,25 @@
         "vs_primer_cierre": 0.0955,
         "mercado": -0.00206,
         "pares_mediana": -0.00988
+      },
+      {
+        "fecha": "2026-12-01",
+        "vs_oferta": 0.33446,
+        "vs_primer_cierre": 0.13986,
+        "mercado": 0.01592,
+        "pares_mediana": 0.00909
       }
     ],
-    "sesiones_sobre_oferta": 5,
+    "sesiones_sobre_oferta": 6,
     "ultimo": {
-      "fecha": "2026-11-30",
-      "vs_oferta": 0.28253,
-      "vs_primer_cierre": 0.0955,
-      "mercado": -0.00206,
-      "pares_mediana": -0.00988
+      "fecha": "2026-12-01",
+      "vs_oferta": 0.33446,
+      "vs_primer_cierre": 0.13986,
+      "mercado": 0.01592,
+      "pares_mediana": 0.00909
     },
     "min_vs_oferta": -0.01313,
-    "max_vs_oferta": 0.28253
+    "max_vs_oferta": 0.33446
   },
   "recorrido": {
     "primer_minuto": "11:48",
@@ -347,6 +354,11 @@
       "fecha": "2026-11-30",
       "vol_anualizada": 0.9316837644733483,
       "n_retornos": 77
+    },
+    {
+      "fecha": "2026-12-01",
+      "vol_anualizada": 1.0521191346048588,
+      "n_retornos": 77
     }
   ],
   "vol_realizada_mercado": [
@@ -382,7 +394,12 @@
     },
     {
       "fecha": "2026-11-30",
-      "vol_anualizada": 0.17805389426457593,
+      "vol_anualizada": 0.17805389426457444,
+      "n_retornos": 77
+    },
+    {
+      "fecha": "2026-12-01",
+      "vol_anualizada": 0.1710025570306505,
       "n_retornos": 77
     }
   ],
@@ -703,15 +720,15 @@
     ]
   },
   "beta": {
-    "n": 6,
+    "n": 7,
     "nota": "menos de 20 sesiones: todavía no se estima"
   },
   "correlaciones": {
-    "n": 6,
+    "n": 7,
     "nota": "menos de 20 sesiones"
   },
   "garch": {
-    "n": 6,
+    "n": 7,
     "nota": "menos de 120 sesiones: un GARCH(1,1) no se estima con tan poca historia"
   },
   "factores": {
