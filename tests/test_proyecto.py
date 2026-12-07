@@ -185,3 +185,18 @@ def test_tornado_y_probabilidad_sobre_el_precio():
 def test_wacc_no_puede_quedar_bajo_el_crecimiento_terminal():
     with pytest.raises(ValueError, match="WACC"):
         dcf.tornado({**SUP, "wacc": [0.03, 0.10, 0.12]})
+
+
+def test_errores_robustos_cubren_con_heterocedasticidad():
+    """Si la varianza del error crece con el retorno del mercado, el error estándar clásico se queda corto.
+    El HC1 de riesgo.ols debe acercarse a la dispersión real de la beta y su IC del 95 % cubrir ~95 % de las veces."""
+    rng = np.random.default_rng(7)
+    betas, ees, cubre = [], [], 0
+    for _ in range(300):
+        x = rng.normal(0, 0.01, 300)
+        y = 0.001 + 1.5 * x + rng.normal(0, 1, 300) * 2 * np.abs(x)
+        b, ee, r2 = riesgo.ols(y, x[:, None])
+        betas.append(b[1]); ees.append(ee[1]); cubre += abs(b[1] - 1.5) < 1.96 * ee[1]
+        assert 0 <= r2 <= 1
+    assert np.mean(ees) == pytest.approx(np.std(betas), rel=0.15)
+    assert 0.91 <= cubre / 300 <= 0.98
