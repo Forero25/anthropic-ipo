@@ -166,3 +166,22 @@ def test_quita_la_sesion_en_curso():
     despues = pd.Timestamp("2026-11-30 17:00", tz="America/New_York")
     assert len(correr.sesiones_cerradas(d, "fecha", antes)) == 1
     assert len(correr.sesiones_cerradas(d, "fecha", despues)) == 2
+
+
+def test_tornado_y_probabilidad_sobre_el_precio():
+    """El tornado parte de la moda, mueve un supuesto a la vez y ordena de mayor a menor rango."""
+    t = dcf.tornado(SUP)
+    assert t["base"] == pytest.approx(dcf.valor(SUP, dcf.moda(SUP)))
+    assert {x["supuesto"] for x in t["supuestos"]} == set(dcf.INCIERTOS)
+    rangos = [x["rango"] for x in t["supuestos"]]
+    assert rangos == sorted(rangos, reverse=True)
+    w = next(x for x in t["supuestos"] if x["supuesto"] == "wacc")
+    assert w["en_minimo"] > t["base"] > w["en_maximo"]  # más costo de capital, menos valor
+    assert w["en_maximo"] == pytest.approx(dcf.valor(SUP, {**dcf.moda(SUP), "wacc": SUP["wacc"][2]}))
+    v = np.array([1.0, 2.0, 3.0, 4.0])
+    assert dcf.prob_sobre(v, 2.0) == 0.5 and dcf.prob_sobre(v, 4.0) == 0.0
+
+
+def test_wacc_no_puede_quedar_bajo_el_crecimiento_terminal():
+    with pytest.raises(ValueError, match="WACC"):
+        dcf.tornado({**SUP, "wacc": [0.03, 0.10, 0.12]})
