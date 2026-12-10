@@ -200,3 +200,40 @@ def test_errores_robustos_cubren_con_heterocedasticidad():
         assert 0 <= r2 <= 1
     assert np.mean(ees) == pytest.approx(np.std(betas), rel=0.15)
     assert 0.91 <= cubre / 300 <= 0.98
+
+
+def _yahoo(cierres, fechas, nombre_indice="Date"):
+    """Tabla con la forma que devuelve yfinance.download(..., auto_adjust=False, multi_level_index=False)."""
+    c = np.asarray(cierres, float)
+    return pd.DataFrame({"Open": c, "High": c * 1.01, "Low": c * 0.99, "Close": c, "Adj Close": c, "Volume": 100},
+                        index=pd.DatetimeIndex(pd.to_datetime(fechas), name=nombre_indice))
+
+
+def test_limpiar_deja_columnas_en_minuscula_y_las_que_lee_el_analisis():
+    d = precios.limpiar(_yahoo([10, 11], ["2026-11-19", "2026-11-20"]), "ANT", "fecha")
+    assert list(d.columns) == ["fecha", "open", "high", "low", "close", "adj_close", "volume", "ticker"]
+    assert (d.ticker == "ANT").all() and d.fecha.iloc[1] == pd.Timestamp("2026-11-20")
+    m = precios.limpiar(_yahoo([10], ["2026-11-19 09:30"], "Datetime"), "QQQ", "hora")
+    assert m.columns[0] == "hora"
+
+
+def test_retornos_desde_lo_que_entrega_limpiar_sin_rellenar_huecos():
+    fechas = ["2026-11-18", "2026-11-19", "2026-11-20", "2026-11-23"]
+    d = pd.concat([precios.limpiar(_yahoo([100, 98, 99, 101], fechas), "QQQ", "fecha"),
+                   precios.limpiar(_yahoo([10, 12, 12.6], fechas[1:]), "ANT", "fecha")], ignore_index=True)
+    r = riesgo.retornos(d)
+    assert list(r.index) == list(pd.to_datetime(fechas[1:]))   # la primera sesión no tiene retorno
+    assert r.loc["2026-11-19", "QQQ"] == pytest.approx(-0.02)
+    assert np.isnan(r.loc["2026-11-19", "ANT"])                  # antes del debut no hay precio: no se inventa retorno
+    assert r.loc["2026-11-20", "ANT"] == pytest.approx(0.2)
+
+
+def test_correlaciones_esperan_suficientes_sesiones():
+    rng = np.random.default_rng(3)
+    m = rng.normal(0, 0.01, 40)
+    r = pd.DataFrame({"ANT": 2 * m, "QQQ": m, "NVDA": rng.normal(0, 0.01, 40)})
+    corto = riesgo.correlaciones(r.iloc[:riesgo.MIN_BETA - 1])
+    assert corto["n"] == riesgo.MIN_BETA - 1 and "nota" in corto and "QQQ" not in corto
+    c = riesgo.correlaciones(r)
+    assert c["n"] == 40 and c["QQQ"] == pytest.approx(1.0) and abs(c["NVDA"]) < 0.5
+    assert "MSFT" not in c                                       # un par sin datos no aparece
