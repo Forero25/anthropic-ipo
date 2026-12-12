@@ -237,3 +237,47 @@ def test_correlaciones_esperan_suficientes_sesiones():
     c = riesgo.correlaciones(r)
     assert c["n"] == 40 and c["QQQ"] == pytest.approx(1.0) and abs(c["NVDA"]) < 0.5
     assert "MSFT" not in c                                       # un par sin datos no aparece
+
+
+def test_factores_recupera_cargas_sobre_el_exceso_de_retorno():
+    """Con cargas conocidas, la regresión de seis factores las recupera; la tasa libre de riesgo se resta antes,
+    solo se usan las fechas que están en ambas tablas y con pocas sesiones no estima."""
+    rng = np.random.default_rng(11)
+    n = 400
+    fechas = pd.bdate_range("2025-01-02", periods=n)
+    cols = ["Mkt-RF", "SMB", "HML", "RMW", "CMA", "Mom"]
+    f = pd.DataFrame(rng.normal(0, 0.01, (n, 6)), columns=cols)
+    f["RF"] = 0.0002
+    f["fecha"] = fechas
+    cargas = np.array([1.4, 0.5, -0.6, 0.2, -0.3, 0.4])
+    ant = f["RF"] + 0.0003 + f[cols].to_numpy() @ cargas + rng.normal(0, 0.004, n)
+    r = pd.DataFrame({"ANT": ant.to_numpy()}, index=fechas)
+    # Sesiones sin factores publicados (los de French llegan con rezago): quedan fuera por el cruce de fechas.
+    r = pd.concat([r, pd.DataFrame({"ANT": [0.5, -0.5]}, index=pd.bdate_range(fechas[-1] + pd.Timedelta(days=1), periods=2))])
+    out = riesgo.factores(r, f)
+    assert out["n"] == n
+    for c, b in zip(cols, cargas):
+        assert abs(out[c]["coef"] - b) < 3 * out[c]["ee"], c
+    assert out["alfa_diario"] == pytest.approx(0.0003, abs=0.0005)
+    assert 0.9 < out["r2"] < 1
+    # Sin restar RF la constante absorbería la tasa libre de riesgo: con RF alta se ve la diferencia.
+    alto = riesgo.factores(r.iloc[:n] + 0.01, f.assign(RF=f["RF"] + 0.01))
+    assert alto["alfa_diario"] == pytest.approx(out["alfa_diario"], abs=1e-9)
+    assert "nota" in riesgo.factores(r.iloc[:riesgo.MIN_FACTORES - 1], f)
+
+
+def test_garch_recupera_la_persistencia_de_un_proceso_simulado():
+    """Un GARCH(1,1) simulado con alfa 0,08 y beta 0,90 (persistencia 0,98) se estima cerca de esos valores,
+    y la vida media de un choque de volatilidad sale de la persistencia: log(0,5) / log(alfa + beta)."""
+    rng = np.random.default_rng(3)
+    n, w, a, b = 3000, 0.02, 0.08, 0.90
+    s2, y = w / (1 - a - b), np.empty(n)
+    for t in range(n):
+        y[t] = np.sqrt(s2) * rng.standard_t(8) / np.sqrt(8 / 6)
+        s2 = w + a * y[t] ** 2 + b * s2
+    out = riesgo.garch(pd.DataFrame({"ANT": y / 100}))
+    assert out["n"] == n
+    assert out["persistencia"] == pytest.approx(a + b, abs=0.03)
+    assert out["alpha"] == pytest.approx(a, abs=0.04)
+    if out["persistencia"] < 1:
+        assert out["vida_media_dias"] == pytest.approx(np.log(0.5) / np.log(out["persistencia"]))
