@@ -2,6 +2,19 @@
 
 Anthropic, la empresa que desarrolla Claude, empezó a cotizar en el Nasdaq el 19 de noviembre de 2026 con el símbolo ANT. Este repositorio estudia esa salida a bolsa con las herramientas de las finanzas empíricas: cuánto dinero quedó sobre la mesa el primer día, cómo se mueve la acción frente al mercado y a sus pares, y qué crecimiento hace falta para justificar su precio.
 
+## Resultado
+
+Cifras de `resultados/resumen.json` (datos hasta el 11 de diciembre de 2026; el flujo las recalcula cada día hábil, así que las de «Desde el debut» cambian).
+
+- **Oferta.** 980 millones de acciones a US$83, por encima del rango indicativo de US$70 a US$78: un recaudo de 81.340 millones de dólares, según el prospecto final (424B4) y cruzado con la prensa.
+- **Primer día.** Abrió en US$111,50 (34,3 % sobre la oferta) y cerró en US$97,17: una subida de 17,1 %, o de 19,3 % descontando el Nasdaq-100, que cayó 2,2 % ese día. Quedaron 13.887 millones de dólares sobre la mesa.
+- **Frente a la historia** (tabla 1 de Ritter, 1980-2025). Solo cuatro años completos, con todas sus salidas a bolsa, dejaron más dinero sobre la mesa (1999, 2000, 2020, 2021) y solo uno recaudó más (2021). ANT sola recaudó 2,1 veces lo de las 90 salidas de 2025. Su retorno del primer día queda por debajo del promedio histórico ponderado (19,0 %).
+- **Desde el debut.** Tras 16 sesiones, la acción está 46,6 % sobre el precio de oferta y 25,2 % sobre el primer cierre; desde la víspera del debut, el Nasdaq-100 va −2,9 % y la mediana de seis pares −9,5 %.
+- **Valoración.** Con los supuestos de `entradas/supuestos.yaml` y las cifras base del prospecto, el DCF da un valor mediano de US$47,22 por acción (90 % de las simulaciones entre US$22,12 y US$133,62) frente al cierre del primer día, US$97,17; el 11,6 % de las simulaciones supera ese precio. Para justificarlo con el resto de supuestos en su valor central, las ventas tendrían que crecer 258 % el primer año. Es una lectura de los supuestos, no un precio objetivo.
+- **Todavía no:** con 16 sesiones no se estiman la beta (desde 20), el GARCH (desde 120) ni los factores (desde 60 sesiones con factores publicados).
+
+Artículo: [ES](https://nicolasforero.pages.dev/escritos/anthropic-ipo/) · [EN](https://nicolasforero.pages.dev/en/writing/anthropic-ipo/).
+
 ## Qué calcula
 
 | Bloque | Pregunta | Método | Estado |
