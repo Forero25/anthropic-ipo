@@ -415,6 +415,15 @@
    "retorno_mediano": 0.13699999999999998,
    "dinero_mesa_mmusd": 13.11,
    "recaudo_mmusd": 38.97
+  },
+  {
+   "anio": 2026,
+   "n": 87,
+   "retorno_medio": 0.21,
+   "retorno_ponderado": 0.19399999999999998,
+   "retorno_mediano": 0.07400000000000001,
+   "dinero_mesa_mmusd": 43.4,
+   "recaudo_mmusd": 223.88
   }
  ]
 }
