@@ -1,9 +1,15 @@
-"""El debut de ANT frente a 46 años de salidas a bolsa en EE. UU. (tabla 1 de Ritter, 1980-2025)."""
+"""El debut de ANT frente a los años completos de salidas a bolsa en EE. UU. (tabla 1 de Ritter, desde 1980).
+
+Solo cuentan los años anteriores al del debut. Ritter actualiza la tabla durante el año, y la fila del año del debut
+está incompleta y ya incluye a ANT: compararla con ANT sería medir a la empresa contra sí misma. Esa fila se guarda
+aparte, sin entrar en ninguna cifra."""
 import numpy as np
 
 
 def comparar(debut: dict, oferta: dict, ritter: dict) -> dict:
-    f = ritter["filas"]
+    anio_debut = int(oferta["fecha_debut"][:4])
+    f = [x for x in ritter["filas"] if x["anio"] < anio_debut]
+    excluidas = [x for x in ritter["filas"] if x["anio"] >= anio_debut]
     mesa = debut["dinero_sobre_la_mesa_musd"] / 1000  # miles de millones
     recaudo = oferta["precio_oferta"] * oferta["acciones_ofrecidas"] / 1e9
     anios_mesa_mayor = [x["anio"] for x in f if x["dinero_mesa_mmusd"] > mesa]
@@ -22,4 +28,6 @@ def comparar(debut: dict, oferta: dict, ritter: dict) -> dict:
             "retorno_medio_historico": float(np.average([x["retorno_medio"] for x in f], weights=[x["n"] for x in f])),
             "percentil_ant_entre_medias_anuales": float((medios < debut["retorno_primer_dia"]).mean()),
             "serie": [{"anio": x["anio"], "retorno_medio": x["retorno_medio"], "dinero_mesa_mmusd": x["dinero_mesa_mmusd"],
-                       "recaudo_mmusd": x["recaudo_mmusd"]} for x in f]}
+                       "recaudo_mmusd": x["recaudo_mmusd"]} for x in f],
+            "filas_excluidas": {"anios": [x["anio"] for x in excluidas],
+                                "motivo": "año del debut o posterior: incompleto e incluye a ANT"}}

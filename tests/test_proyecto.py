@@ -142,9 +142,28 @@ def test_ritter_tabla1_y_comparacion():
     f = ritter.tabla1(texto)
     assert len(f) == 46 and f[0]["n"] == 1080 and f[-1]["dinero_mesa_mmusd"] == 46.0
     c = historia.comparar({"dinero_sobre_la_mesa_musd": 44_500, "retorno_primer_dia": 0.2},
-                          {"precio_oferta": 10.0, "acciones_ofrecidas": 9_000_000_000}, {"fuente": "x", "filas": f})
+                          {"precio_oferta": 10.0, "acciones_ofrecidas": 9_000_000_000, "fecha_debut": "2026-11-19"},
+                          {"fuente": "x", "filas": f})
     assert c["anios_con_mas_dinero_en_la_mesa_que_ant"] == [2024, 2025]
     assert c["anios_con_mas_recaudo_que_ant"] == [2025] and c["percentil_ant_entre_medias_anuales"] == 1.0
+
+
+def test_historia_excluye_el_anio_del_debut():
+    """Si Ritter ya publica la fila del año del debut (incompleta, con ANT adentro), no entra en la comparación."""
+    import historia
+    filas = [{"anio": a, "n": 100, "retorno_medio": 0.1, "retorno_ponderado": 0.1, "retorno_mediano": 0.05,
+              "dinero_mesa_mmusd": 5.0, "recaudo_mmusd": 50.0} for a in range(2023, 2026)]
+    filas.append({"anio": 2026, "n": 87, "retorno_medio": 0.9, "retorno_ponderado": 0.9, "retorno_mediano": 0.5,
+                  "dinero_mesa_mmusd": 99.0, "recaudo_mmusd": 999.0})
+    c = historia.comparar({"dinero_sobre_la_mesa_musd": 10_000, "retorno_primer_dia": 0.2},
+                          {"precio_oferta": 10.0, "acciones_ofrecidas": 6_000_000_000, "fecha_debut": "2026-11-19"},
+                          {"fuente": "x", "filas": filas})
+    assert c["anios"] == [2023, 2025] and c["ultimo_anio"]["anio"] == 2025
+    assert c["anios_con_mas_dinero_en_la_mesa_que_ant"] == [] and c["anios_con_mas_recaudo_que_ant"] == []
+    assert c["ant_vs_ultimo_anio"]["recaudo"] == pytest.approx(60 / 50)
+    assert c["retorno_medio_historico"] == pytest.approx(0.1) and c["percentil_ant_entre_medias_anuales"] == 1.0
+    assert c["participacion_en_total_historico"]["recaudo"] == pytest.approx(60 / 150)
+    assert c["filas_excluidas"]["anios"] == [2026] and [s["anio"] for s in c["serie"]] == [2023, 2024, 2025]
 
 
 def test_desde_el_debut():
