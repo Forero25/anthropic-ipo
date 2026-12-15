@@ -1,6 +1,6 @@
 {
   "actualizado": "2026-12-15",
-  "ultimo_dato": "2026-12-14",
+  "ultimo_dato": "2026-12-15",
   "oferta": {
     "precio_oferta": 83.0,
     "acciones_ofrecidas": 980000000,
@@ -34,7 +34,7 @@
     "recaudo_oferta_musd": 81340.0
   },
   "desde_el_debut": {
-    "sesiones": 17,
+    "sesiones": 18,
     "serie": [
       {
         "fecha": "2026-11-19",
@@ -154,18 +154,25 @@
         "vs_primer_cierre": 0.26798,
         "mercado": -0.04202,
         "pares_mediana": -0.09482
+      },
+      {
+        "fecha": "2026-12-15",
+        "vs_oferta": 0.55687,
+        "vs_primer_cierre": 0.32983,
+        "mercado": -0.05001,
+        "pares_mediana": -0.06632
       }
     ],
-    "sesiones_sobre_oferta": 15,
+    "sesiones_sobre_oferta": 16,
     "ultimo": {
-      "fecha": "2026-12-14",
-      "vs_oferta": 0.48446,
-      "vs_primer_cierre": 0.26798,
-      "mercado": -0.04202,
-      "pares_mediana": -0.09482
+      "fecha": "2026-12-15",
+      "vs_oferta": 0.55687,
+      "vs_primer_cierre": 0.32983,
+      "mercado": -0.05001,
+      "pares_mediana": -0.06632
     },
     "min_vs_oferta": -0.01313,
-    "max_vs_oferta": 0.51807
+    "max_vs_oferta": 0.55687
   },
   "recorrido": {
     "primer_minuto": "11:48",
@@ -425,7 +432,7 @@
     },
     {
       "fecha": "2026-12-02",
-      "vol_anualizada": 0.7636518996879326,
+      "vol_anualizada": 0.7636518996879351,
       "n_retornos": 77
     },
     {
@@ -467,6 +474,11 @@
       "fecha": "2026-12-14",
       "vol_anualizada": 0.8526765260542796,
       "n_retornos": 77
+    },
+    {
+      "fecha": "2026-12-15",
+      "vol_anualizada": 0.7285953560784622,
+      "n_retornos": 77
     }
   ],
   "vol_realizada_mercado": [
@@ -502,7 +514,7 @@
     },
     {
       "fecha": "2026-11-30",
-      "vol_anualizada": 0.17804952005754585,
+      "vol_anualizada": 0.17804952005754437,
       "n_retornos": 77
     },
     {
@@ -554,13 +566,18 @@
       "fecha": "2026-12-14",
       "vol_anualizada": 0.21249188334267943,
       "n_retornos": 77
+    },
+    {
+      "fecha": "2026-12-15",
+      "vol_anualizada": 0.22641593795394718,
+      "n_retornos": 77
     }
   ],
   "historia": {
     "fuente": "Jay R. Ritter, Initial Public Offerings: Updated Statistics, Table 1",
     "anios": [
       1980,
-      2026
+      2025
     ],
     "dinero_mesa_ant_mmusd": 13.886598205566406,
     "recaudo_ant_mmusd": 81.34,
@@ -568,33 +585,31 @@
       1999,
       2000,
       2020,
-      2021,
-      2026
+      2021
     ],
     "anios_con_mas_recaudo_que_ant": [
-      2021,
-      2026
+      2021
     ],
     "ultimo_anio": {
-      "anio": 2026,
-      "n": 87,
-      "retorno_medio": 0.21,
-      "retorno_ponderado": 0.19399999999999998,
-      "retorno_mediano": 0.07400000000000001,
-      "dinero_mesa_mmusd": 43.4,
-      "recaudo_mmusd": 223.88
+      "anio": 2025,
+      "n": 90,
+      "retorno_medio": 0.293,
+      "retorno_ponderado": 0.336,
+      "retorno_mediano": 0.13699999999999998,
+      "dinero_mesa_mmusd": 13.11,
+      "recaudo_mmusd": 38.97
     },
     "ant_vs_ultimo_anio": {
-      "mesa": 0.3199677005890877,
-      "recaudo": 0.3633196355190281
+      "mesa": 1.0592370866183376,
+      "recaudo": 2.0872465999486787
     },
     "participacion_en_total_historico": {
-      "recaudo": 0.05712118764878967,
-      "mesa": 0.04729606691041315
+      "recaudo": 0.0677771204306272,
+      "mesa": 0.05549977301293476
     },
     "retorno_ant": 0.1707228695053653,
-    "retorno_medio_historico": 0.19020748515691263,
-    "percentil_ant_entre_medias_anuales": 0.6808510638297872,
+    "retorno_medio_historico": 0.19002322097378274,
+    "percentil_ant_entre_medias_anuales": 0.6956521739130435,
     "serie": [
       {
         "anio": 1980,
@@ -871,25 +886,25 @@
         "retorno_medio": 0.293,
         "dinero_mesa_mmusd": 13.11,
         "recaudo_mmusd": 38.97
-      },
-      {
-        "anio": 2026,
-        "retorno_medio": 0.21,
-        "dinero_mesa_mmusd": 43.4,
-        "recaudo_mmusd": 223.88
       }
-    ]
+    ],
+    "filas_excluidas": {
+      "anios": [
+        2026
+      ],
+      "motivo": "año del debut o posterior: incompleto e incluye a ANT"
+    }
   },
   "beta": {
-    "n": 16,
+    "n": 17,
     "nota": "menos de 20 sesiones: todavía no se estima"
   },
   "correlaciones": {
-    "n": 16,
+    "n": 17,
     "nota": "menos de 20 sesiones"
   },
   "garch": {
-    "n": 16,
+    "n": 17,
     "nota": "menos de 120 sesiones: un GARCH(1,1) no se estima con tan poca historia"
   },
   "factores": {
