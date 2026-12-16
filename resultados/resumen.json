@@ -1,6 +1,6 @@
 {
-  "actualizado": "2026-12-15",
-  "ultimo_dato": "2026-12-15",
+  "actualizado": "2026-12-16",
+  "ultimo_dato": "2026-12-16",
   "oferta": {
     "precio_oferta": 83.0,
     "acciones_ofrecidas": 980000000,
@@ -34,7 +34,7 @@
     "recaudo_oferta_musd": 81340.0
   },
   "desde_el_debut": {
-    "sesiones": 18,
+    "sesiones": 19,
     "serie": [
       {
         "fecha": "2026-11-19",
@@ -161,18 +161,26 @@
         "vs_primer_cierre": 0.32983,
         "mercado": -0.05001,
         "pares_mediana": -0.06632
+      },
+      {
+        "fecha": "2026-12-16",
+        "vs_oferta": 0.58313,
+        "vs_primer_cierre": 0.35227,
+        "mercado": -0.03119,
+        "pares_mediana": -0.06133
       }
     ],
-    "sesiones_sobre_oferta": 16,
+    "sesiones_omitidas": [],
+    "sesiones_sobre_oferta": 17,
     "ultimo": {
-      "fecha": "2026-12-15",
-      "vs_oferta": 0.55687,
-      "vs_primer_cierre": 0.32983,
-      "mercado": -0.05001,
-      "pares_mediana": -0.06632
+      "fecha": "2026-12-16",
+      "vs_oferta": 0.58313,
+      "vs_primer_cierre": 0.35227,
+      "mercado": -0.03119,
+      "pares_mediana": -0.06133
     },
     "min_vs_oferta": -0.01313,
-    "max_vs_oferta": 0.55687
+    "max_vs_oferta": 0.58313
   },
   "recorrido": {
     "primer_minuto": "11:48",
@@ -432,7 +440,7 @@
     },
     {
       "fecha": "2026-12-02",
-      "vol_anualizada": 0.7636518996879351,
+      "vol_anualizada": 0.7636518996879326,
       "n_retornos": 77
     },
     {
@@ -479,6 +487,11 @@
       "fecha": "2026-12-15",
       "vol_anualizada": 0.7285953560784622,
       "n_retornos": 77
+    },
+    {
+      "fecha": "2026-12-16",
+      "vol_anualizada": 0.6440779754276988,
+      "n_retornos": 77
     }
   ],
   "vol_realizada_mercado": [
@@ -514,7 +527,7 @@
     },
     {
       "fecha": "2026-11-30",
-      "vol_anualizada": 0.17804952005754437,
+      "vol_anualizada": 0.17804952005754585,
       "n_retornos": 77
     },
     {
@@ -570,6 +583,11 @@
     {
       "fecha": "2026-12-15",
       "vol_anualizada": 0.22641593795394718,
+      "n_retornos": 77
+    },
+    {
+      "fecha": "2026-12-16",
+      "vol_anualizada": 0.2263704345232144,
       "n_retornos": 77
     }
   ],
@@ -896,15 +914,15 @@
     }
   },
   "beta": {
-    "n": 17,
+    "n": 18,
     "nota": "menos de 20 sesiones: todavía no se estima"
   },
   "correlaciones": {
-    "n": 17,
+    "n": 18,
     "nota": "menos de 20 sesiones"
   },
   "garch": {
-    "n": 17,
+    "n": 18,
     "nota": "menos de 120 sesiones: un GARCH(1,1) no se estima con tan poca historia"
   },
   "factores": {
