@@ -70,6 +70,11 @@ def desde_el_debut(diarios: pd.DataFrame, oferta: dict, mercado="QQQ",
     p = diarios.pivot_table(index=pd.to_datetime(diarios["fecha"]).dt.normalize(), columns="ticker", values="adj_close").sort_index()
     c = diarios[diarios["ticker"] == oferta["ticker"]].assign(fecha=lambda x: pd.to_datetime(x["fecha"]).dt.normalize())
     c = c.set_index("fecha")["close"].sort_index().loc[fecha:]
+    # Yahoo a veces entrega la última sesión sin precio ajustado (o sin la fila del mercado). Sin el Nasdaq-100
+    # esa sesión no se puede comparar: se omite y queda listada, en vez de romper el cálculo o publicar un vacío.
+    con_mercado = p[mercado].dropna().index if mercado in p else p.index
+    omitidas = [str(f.date()) for f in c.index if f not in con_mercado]
+    c = c[c.index.isin(con_mercado)]
     if c.empty:
         return {}
     previo = p.loc[:fecha - pd.Timedelta(days=1)].iloc[-1]
@@ -82,6 +87,6 @@ def desde_el_debut(diarios: pd.DataFrame, oferta: dict, mercado="QQQ",
                       "mercado": round(float(m[mercado] / previo[mercado] - 1), 5) if mercado in p else None,
                       "pares_mediana": round(float(np.median(pares_ret)), 5) if pares_ret else None})
     ult = serie[-1]
-    return {"sesiones": len(serie), "serie": serie,
+    return {"sesiones": len(serie), "serie": serie, "sesiones_omitidas": omitidas,
             "sesiones_sobre_oferta": int(sum(s["vs_oferta"] > 0 for s in serie)),
             "ultimo": ult, "min_vs_oferta": min(s["vs_oferta"] for s in serie), "max_vs_oferta": max(s["vs_oferta"] for s in serie)}

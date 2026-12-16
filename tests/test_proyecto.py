@@ -177,6 +177,22 @@ def test_desde_el_debut():
     assert r["ultimo"]["mercado"] == pytest.approx(-0.01)
 
 
+def test_desde_el_debut_omite_sesiones_sin_precio_ajustado_del_mercado():
+    # El 16-dic, Yahoo entregó el cierre de ANT del 15-dic sin precio ajustado y el análisis se cayó (KeyError).
+    d = diarios_sinteticos()
+    extra = pd.DataFrame([dict(fecha=pd.Timestamp("2026-11-20"), ticker="ANT", open=12, high=12, low=11, close=11.0, adj_close=11.0, volume=1),
+                          dict(fecha=pd.Timestamp("2026-11-20"), ticker="QQQ", open=98, high=99, low=97, close=99.0, adj_close=99.0, volume=1),
+                          dict(fecha=pd.Timestamp("2026-11-21"), ticker="ANT", open=11, high=13, low=11, close=12.5, adj_close=np.nan, volume=1),
+                          dict(fecha=pd.Timestamp("2026-11-21"), ticker="QQQ", open=99, high=99, low=98, close=98.5, adj_close=np.nan, volume=1)])
+    r = debut.desde_el_debut(pd.concat([d, extra], ignore_index=True), OF, pares=())
+    assert r["sesiones"] == 2 and r["sesiones_omitidas"] == ["2026-11-21"]
+    assert r["ultimo"]["fecha"] == "2026-11-20" and r["ultimo"]["mercado"] == pytest.approx(-0.01)
+    # una sesión de ANT sin fila del mercado también se omite en vez de romper el cálculo
+    sin_qqq = pd.concat([d, extra[extra["ticker"] == "ANT"].iloc[[0]]], ignore_index=True)
+    r = debut.desde_el_debut(sin_qqq, OF, pares=())
+    assert r["sesiones"] == 1 and r["sesiones_omitidas"] == ["2026-11-20"]
+
+
 def test_quita_la_sesion_en_curso():
     sys.path.insert(0, str(pathlib.Path(__file__).resolve().parents[1] / "analisis"))
     import correr
