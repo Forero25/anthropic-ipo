@@ -1,6 +1,6 @@
 {
-  "actualizado": "2026-12-17",
-  "ultimo_dato": "2026-12-16",
+  "actualizado": "2026-12-18",
+  "ultimo_dato": "2026-12-17",
   "oferta": {
     "precio_oferta": 83.0,
     "acciones_ofrecidas": 980000000,
@@ -170,7 +170,9 @@
         "pares_mediana": -0.06133
       }
     ],
-    "sesiones_omitidas": [],
+    "sesiones_omitidas": [
+      "2026-12-17"
+    ],
     "sesiones_sobre_oferta": 17,
     "ultimo": {
       "fecha": "2026-12-16",
@@ -440,7 +442,7 @@
     },
     {
       "fecha": "2026-12-02",
-      "vol_anualizada": 0.7636518996879326,
+      "vol_anualizada": 0.7636518996879351,
       "n_retornos": 77
     },
     {
@@ -492,6 +494,11 @@
       "fecha": "2026-12-16",
       "vol_anualizada": 0.6440779754276988,
       "n_retornos": 77
+    },
+    {
+      "fecha": "2026-12-17",
+      "vol_anualizada": 0.5032419151575702,
+      "n_retornos": 77
     }
   ],
   "vol_realizada_mercado": [
@@ -527,7 +534,7 @@
     },
     {
       "fecha": "2026-11-30",
-      "vol_anualizada": 0.17804952005754585,
+      "vol_anualizada": 0.17804952005754437,
       "n_retornos": 77
     },
     {
@@ -588,6 +595,11 @@
     {
       "fecha": "2026-12-16",
       "vol_anualizada": 0.2263704345232144,
+      "n_retornos": 77
+    },
+    {
+      "fecha": "2026-12-17",
+      "vol_anualizada": 0.12681633711236676,
       "n_retornos": 77
     }
   ],
