@@ -34,7 +34,7 @@
     "recaudo_oferta_musd": 81340.0
   },
   "desde_el_debut": {
-    "sesiones": 20,
+    "sesiones": 21,
     "serie": [
       {
         "fecha": "2026-11-19",
@@ -175,21 +175,26 @@
         "vs_primer_cierre": 0.41505,
         "mercado": 0.01195,
         "pares_mediana": -0.0196
+      },
+      {
+        "fecha": "2026-12-18",
+        "vs_oferta": 0.86831,
+        "vs_primer_cierre": 0.59586,
+        "mercado": 0.02788,
+        "pares_mediana": -0.0058
       }
     ],
-    "sesiones_omitidas": [
-      "2026-12-18"
-    ],
-    "sesiones_sobre_oferta": 18,
+    "sesiones_omitidas": [],
+    "sesiones_sobre_oferta": 19,
     "ultimo": {
-      "fecha": "2026-12-17",
-      "vs_oferta": 0.65663,
-      "vs_primer_cierre": 0.41505,
-      "mercado": 0.01195,
-      "pares_mediana": -0.0196
+      "fecha": "2026-12-18",
+      "vs_oferta": 0.86831,
+      "vs_primer_cierre": 0.59586,
+      "mercado": 0.02788,
+      "pares_mediana": -0.0058
     },
     "min_vs_oferta": -0.01313,
-    "max_vs_oferta": 0.65663
+    "max_vs_oferta": 0.86831
   },
   "recorrido": {
     "primer_minuto": "11:48",
@@ -943,15 +948,27 @@
     }
   },
   "beta": {
-    "n": 19,
-    "nota": "menos de 20 sesiones: todavía no se estima"
+    "n": 20,
+    "beta": 1.0209546683510298,
+    "ee": 0.6136808055742254,
+    "ic95": [
+      -0.18185971057445216,
+      2.2237690472765115
+    ],
+    "r2": 0.200028580335731
   },
   "correlaciones": {
-    "n": 19,
-    "nota": "menos de 20 sesiones"
+    "n": 20,
+    "NVDA": 0.2153578987973838,
+    "MSFT": 0.06504107919893504,
+    "GOOGL": 0.4077953368689525,
+    "AMZN": 0.4819263302920948,
+    "META": 0.15909718114856236,
+    "ORCL": 0.3272147669713586,
+    "QQQ": 0.4472455481452344
   },
   "garch": {
-    "n": 19,
+    "n": 20,
     "nota": "menos de 120 sesiones: un GARCH(1,1) no se estima con tan poca historia"
   },
   "factores": {
