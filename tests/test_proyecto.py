@@ -1,5 +1,5 @@
 """Pruebas con datos sintéticos: cada una fija de antemano la respuesta correcta."""
-import pathlib, sys
+import io, pathlib, sys, zipfile
 
 import numpy as np
 import pandas as pd
@@ -101,6 +101,57 @@ def test_csv_french():
              "20261118,   -1.50,    0.20,   0.10,  0.05, -0.02,  0.017\n20261119,  0.50, -0.10, 0.00, 0.00, 0.00, 0.017\n\nCopyright 2026\n")
     d = factores.leer_csv_french(texto)
     assert len(d) == 2 and d.loc[0, "Mkt-RF"] == pytest.approx(-0.015) and d["fecha"].iloc[1] == pd.Timestamp("2026-11-19")
+
+
+def _zip_french(encabezado, filas):
+    b = io.BytesIO()
+    with zipfile.ZipFile(b, "w") as z:
+        z.writestr("f.CSV", "Notas de French\n\n" + encabezado + "\n" + "".join(f + "\n" for f in filas) + "\nCopyright\n")
+    return b.getvalue()
+
+
+FF5 = _zip_french(",Mkt-RF,SMB,HML,RMW,CMA,RF", ["20261118,-1.50,0.20,0.10,0.05,-0.02,0.017", "20261119,0.50,-0.10,0,0,0,0.017"])
+MOM = _zip_french(",Mom   ", ["20261119,0.30", "20261120,0.10"])
+
+
+def test_factores_main_cruza_y_reemplaza(tmp_path):
+    respuestas = {factores.BASE + factores.ARCHIVOS["ff5"]: FF5, factores.BASE + factores.ARCHIVOS["mom"]: MOM}
+    factores.main(pedir=respuestas.__getitem__, carpeta=tmp_path)
+    f = pd.read_parquet(tmp_path / "factores.parquet")
+    assert f["fecha"].tolist() == [pd.Timestamp("2026-11-19")] and f["Mom"].item() == pytest.approx(0.003)
+    assert not list(tmp_path.glob("*.parcial"))
+
+
+@pytest.mark.parametrize("ff5, motivo", [
+    (b"<html>error</html>", "ZIP"),
+    (_zip_french(",Mkt-RF,SMB,HML,RF", ["20261119,0.5,0.1,0.0,0.017"]), "RMW"),
+    (_zip_french(",Mkt-RF,SMB,HML,RMW,CMA,RF", []), "fecha"),
+])
+def test_factores_no_reemplaza_la_copia_anterior_con_un_archivo_malo(tmp_path, ff5, motivo):
+    (tmp_path / "factores.parquet").write_bytes(b"copia anterior")
+    respuestas = {factores.BASE + factores.ARCHIVOS["ff5"]: ff5, factores.BASE + factores.ARCHIVOS["mom"]: MOM}
+    with pytest.raises(SystemExit, match=motivo):
+        factores.main(pedir=respuestas.__getitem__, carpeta=tmp_path)
+    assert (tmp_path / "factores.parquet").read_bytes() == b"copia anterior"
+
+
+def test_factores_pedir_reintenta_5xx_y_no_404(monkeypatch):
+    class R:
+        def __init__(self, code, content=b""):
+            self.status_code, self.ok, self.content = code, code < 400, content
+    respuestas = iter([R(503), factores.requests.ConnectionError(), R(200, b"zip")])
+
+    def get(url, timeout):
+        r = next(respuestas)
+        if isinstance(r, Exception):
+            raise r
+        return r
+    monkeypatch.setattr(factores.requests, "get", get)
+    monkeypatch.setattr(factores.time, "sleep", lambda s: None)
+    assert factores.pedir("u") == b"zip"
+    monkeypatch.setattr(factores.requests, "get", lambda url, timeout: R(404))
+    with pytest.raises(SystemExit, match="404"):
+        factores.pedir("u")
 
 
 def test_acumular_sin_duplicados(tmp_path):
