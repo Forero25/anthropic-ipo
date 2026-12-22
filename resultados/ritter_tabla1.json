@@ -418,12 +418,12 @@
   },
   {
    "anio": 2026,
-   "n": 87,
-   "retorno_medio": 0.21,
-   "retorno_ponderado": 0.19399999999999998,
+   "n": 89,
+   "retorno_medio": 0.207,
+   "retorno_ponderado": 0.193,
    "retorno_mediano": 0.07400000000000001,
    "dinero_mesa_mmusd": 43.4,
-   "recaudo_mmusd": 223.88
+   "recaudo_mmusd": 224.44
   }
  ]
 }
