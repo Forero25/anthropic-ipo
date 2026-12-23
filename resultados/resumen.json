@@ -1,6 +1,6 @@
 {
-  "actualizado": "2026-12-22",
-  "ultimo_dato": "2026-12-21",
+  "actualizado": "2026-12-23",
+  "ultimo_dato": "2026-12-22",
   "oferta": {
     "precio_oferta": 83.0,
     "acciones_ofrecidas": 980000000,
@@ -191,7 +191,9 @@
         "pares_mediana": 0.01757
       }
     ],
-    "sesiones_omitidas": [],
+    "sesiones_omitidas": [
+      "2026-12-22"
+    ],
     "sesiones_sobre_oferta": 20,
     "ultimo": {
       "fecha": "2026-12-21",
@@ -441,7 +443,7 @@
     },
     {
       "fecha": "2026-11-25",
-      "vol_anualizada": 1.1630064003240534,
+      "vol_anualizada": 1.1630590077286782,
       "n_retornos": 77
     },
     {
@@ -451,22 +453,22 @@
     },
     {
       "fecha": "2026-11-30",
-      "vol_anualizada": 0.9325109714295593,
+      "vol_anualizada": 0.9316837644733483,
       "n_retornos": 77
     },
     {
       "fecha": "2026-12-01",
-      "vol_anualizada": 1.0512402622322394,
+      "vol_anualizada": 1.0521191346048588,
       "n_retornos": 77
     },
     {
       "fecha": "2026-12-02",
-      "vol_anualizada": 0.7636518996879351,
+      "vol_anualizada": 0.7641803264276898,
       "n_retornos": 77
     },
     {
       "fecha": "2026-12-03",
-      "vol_anualizada": 0.7803347260486612,
+      "vol_anualizada": 0.7799784897512374,
       "n_retornos": 77
     },
     {
@@ -496,7 +498,7 @@
     },
     {
       "fecha": "2026-12-11",
-      "vol_anualizada": 0.6885558729760509,
+      "vol_anualizada": 0.6885911350568488,
       "n_retornos": 77
     },
     {
@@ -506,7 +508,7 @@
     },
     {
       "fecha": "2026-12-15",
-      "vol_anualizada": 0.7285953560784622,
+      "vol_anualizada": 0.728717435938097,
       "n_retornos": 77
     },
     {
@@ -516,7 +518,7 @@
     },
     {
       "fecha": "2026-12-17",
-      "vol_anualizada": 0.5032419151575702,
+      "vol_anualizada": 0.5039395093927426,
       "n_retornos": 77
     },
     {
@@ -526,7 +528,12 @@
     },
     {
       "fecha": "2026-12-21",
-      "vol_anualizada": 0.7699136280929589,
+      "vol_anualizada": 0.7702369133091347,
+      "n_retornos": 77
+    },
+    {
+      "fecha": "2026-12-22",
+      "vol_anualizada": 0.6911104186148835,
       "n_retornos": 77
     }
   ],
@@ -558,32 +565,32 @@
     },
     {
       "fecha": "2026-11-27",
-      "vol_anualizada": 0.18536124446574054,
+      "vol_anualizada": 0.1852221542408101,
       "n_retornos": 41
     },
     {
       "fecha": "2026-11-30",
-      "vol_anualizada": 0.17804952005754437,
+      "vol_anualizada": 0.17805389426457444,
       "n_retornos": 77
     },
     {
       "fecha": "2026-12-01",
-      "vol_anualizada": 0.17090053674319447,
+      "vol_anualizada": 0.1710025570306505,
       "n_retornos": 77
     },
     {
       "fecha": "2026-12-02",
-      "vol_anualizada": 0.16528026271281368,
+      "vol_anualizada": 0.16523748998270252,
       "n_retornos": 77
     },
     {
       "fecha": "2026-12-03",
-      "vol_anualizada": 0.18706057340834154,
+      "vol_anualizada": 0.18703555339346017,
       "n_retornos": 77
     },
     {
       "fecha": "2026-12-04",
-      "vol_anualizada": 0.22412582846948964,
+      "vol_anualizada": 0.22413545545638078,
       "n_retornos": 77
     },
     {
@@ -598,47 +605,52 @@
     },
     {
       "fecha": "2026-12-09",
-      "vol_anualizada": 0.23050550174973022,
+      "vol_anualizada": 0.23049917706816941,
       "n_retornos": 77
     },
     {
       "fecha": "2026-12-10",
-      "vol_anualizada": 0.26632501403523773,
+      "vol_anualizada": 0.26632345718029715,
       "n_retornos": 77
     },
     {
       "fecha": "2026-12-11",
-      "vol_anualizada": 0.2019512872790979,
+      "vol_anualizada": 0.2019291893643212,
       "n_retornos": 77
     },
     {
       "fecha": "2026-12-14",
-      "vol_anualizada": 0.21249188334267943,
+      "vol_anualizada": 0.21262839341120435,
       "n_retornos": 77
     },
     {
       "fecha": "2026-12-15",
-      "vol_anualizada": 0.22641593795394718,
+      "vol_anualizada": 0.22636485297891623,
       "n_retornos": 77
     },
     {
       "fecha": "2026-12-16",
-      "vol_anualizada": 0.2263704345232144,
+      "vol_anualizada": 0.22705192611957603,
       "n_retornos": 77
     },
     {
       "fecha": "2026-12-17",
-      "vol_anualizada": 0.12681633711236676,
+      "vol_anualizada": 0.12656200357688863,
       "n_retornos": 77
     },
     {
       "fecha": "2026-12-18",
-      "vol_anualizada": 0.1483519403166309,
+      "vol_anualizada": 0.14832493262157848,
       "n_retornos": 77
     },
     {
       "fecha": "2026-12-21",
-      "vol_anualizada": 0.13875050831851007,
+      "vol_anualizada": 0.13874243824157056,
+      "n_retornos": 77
+    },
+    {
+      "fecha": "2026-12-22",
+      "vol_anualizada": 0.12748609385900503,
       "n_retornos": 77
     }
   ],
