@@ -176,10 +176,10 @@ def test_crecimiento_converge_geometricamente():
 def test_estados_lee_trimestres_y_capitalizacion(tmp_path):
     import estados
     (tmp_path / "resultados_operacion.txt").write_text(
-        "Revenue $ 10 $ 20 $ 30 $ 40 $ 50 $ 60 $ 70 Operating expenses: x Operating income (loss) (5) (4) (3) (2) (1) 2 (1) Interest")
+        "Revenue $ 10 $ 20 $ 30 $ 40 $ 50 $ 60 $ 70 Operating expenses: x Operating income (loss) (5) (4) (3) (2) (1) 2 (1) Interest", encoding="utf-8")
     (tmp_path / "capitalizacion.txt").write_text(
         "Cash, cash equivalents, and short-term investments $ 100 $ 100 $ 300 Convertible notes payable $ 90 $ 80 $ 80 "
-        "Class A ... 1,000,000 shares issued and outstanding, pro forma as adjusted — Class N ... 500,000 shares outstanding, pro forma as adjusted (1)")
+        "Class A ... 1,000,000 shares issued and outstanding, pro forma as adjusted — Class N ... 500,000 shares outstanding, pro forma as adjusted (1)", encoding="utf-8")
     e = estados.leer(tmp_path)
     assert e["ventas_base"] == 220 and e["margen_base"] == pytest.approx(-2 / 220)
     assert e["caja_neta"] == 220 and e["acciones_diluidas"] == pytest.approx(1.500002)

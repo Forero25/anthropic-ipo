@@ -7,11 +7,11 @@ RAIZ = pathlib.Path(__file__).resolve().parents[1]
 
 
 def cargar() -> dict:
-    prensa = yaml.safe_load((RAIZ / "entradas" / "oferta.yaml").read_text())
+    prensa = yaml.safe_load((RAIZ / "entradas" / "oferta.yaml").read_text(encoding="utf-8"))
     ruta = RAIZ / "resultados" / "oferta_edgar.json"
     if not ruta.exists():
         return {**prensa, "verificado": False}
-    edgar = json.loads(ruta.read_text())
+    edgar = json.loads(ruta.read_text(encoding="utf-8"))
     return verificar(prensa, edgar)
 
 

@@ -33,11 +33,11 @@ def main():
     carpeta.mkdir(parents=True, exist_ok=True)
     (carpeta / "ipo_statistics.pdf").write_bytes(r.content)
     subprocess.run(["pdftotext", "-layout", str(carpeta / "ipo_statistics.pdf"), str(carpeta / "ipo_statistics.txt")], check=True)
-    texto = (carpeta / "ipo_statistics.txt").read_text(errors="ignore")
+    texto = (carpeta / "ipo_statistics.txt").read_text(encoding="utf-8", errors="ignore")
     filas = tabla1(texto)
     (RAIZ / "resultados").mkdir(exist_ok=True)
     (RAIZ / "resultados" / "ritter_tabla1.json").write_text(json.dumps(
-        {"fuente": "Jay R. Ritter, Initial Public Offerings: Updated Statistics, Table 1", "url": URL, "filas": filas}, indent=1))
+        {"fuente": "Jay R. Ritter, Initial Public Offerings: Updated Statistics, Table 1", "url": URL, "filas": filas}, indent=1), encoding="utf-8")
     print("Ritter: tabla 1 con", len(filas), "años")
     if "--explorar" in sys.argv:
         for titulo in ("Table 1: Mean First-day Returns", "Table 11: Mean and Median Gross Spreads"):

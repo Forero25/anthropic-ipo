@@ -28,8 +28,8 @@ def fila(texto: str, etiqueta: str, n: int) -> list[float]:
 
 
 def leer(carpeta: pathlib.Path = CARPETA) -> dict:
-    trim = (carpeta / "resultados_operacion.txt").read_text()
-    cap = (carpeta / "capitalizacion.txt").read_text()
+    trim = (carpeta / "resultados_operacion.txt").read_text(encoding="utf-8")
+    cap = (carpeta / "capitalizacion.txt").read_text(encoding="utf-8")
     ingresos = fila(trim, "Revenue", 7)
     operativo = fila(trim, "Operating income (loss)", 7)
     caja = fila(cap, "Cash, cash equivalents, and short-term investments", 3)[-1]

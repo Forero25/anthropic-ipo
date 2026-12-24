@@ -96,7 +96,7 @@ def guardar_extractos(texto: str, largo=15000):
         # la primera aparición suele ser el índice; se toma la segunda si existe
         if coincidencias:
             i = coincidencias[1] if len(coincidencias) > 1 else coincidencias[0]
-            (carpeta / f"{nombre}.txt").write_text(texto[i:i + largo])
+            (carpeta / f"{nombre}.txt").write_text(texto[i:i + largo], encoding="utf-8")
 
 
 def main():
@@ -111,15 +111,15 @@ def main():
     url = f"https://www.sec.gov/Archives/edgar/data/{cik}/{f['accessionNumber'].replace('-', '')}/{f['primaryDocument']}"
     texto = a_texto(get(s, url).text)
     CRUDO.mkdir(parents=True, exist_ok=True)
-    (CRUDO / "424b4.txt").write_text(texto)
+    (CRUDO / "424b4.txt").write_text(texto, encoding="utf-8")
     # Portada y resumen de la oferta (documento público de la SEC): se guardan para poder auditar la lectura
     i = texto.lower().find("the offering")
     (RAIZ / "resultados" / "portada_424b4.txt").parent.mkdir(exist_ok=True)
-    (RAIZ / "resultados" / "portada_424b4.txt").write_text(texto[:6000] + "\n\n[...]\n\n" + texto[max(i, 0):max(i, 0) + 6000])
+    (RAIZ / "resultados" / "portada_424b4.txt").write_text(texto[:6000] + "\n\n[...]\n\n" + texto[max(i, 0):max(i, 0) + 6000], encoding="utf-8")
     guardar_extractos(texto)
     out = {"cik": cik, "forma": "424B4", "fecha_presentacion": f["filingDate"], "url": url, **leer_portada(texto)}
     SALIDA.parent.mkdir(exist_ok=True)
-    SALIDA.write_text(json.dumps(out, indent=2, ensure_ascii=False))
+    SALIDA.write_text(json.dumps(out, indent=2, ensure_ascii=False), encoding="utf-8")
     print(out)
 
 

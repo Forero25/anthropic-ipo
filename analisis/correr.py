@@ -44,13 +44,13 @@ def main():
         out["vol_realizada_mercado"] = riesgo.vol_realizada(intr, ticker="QQQ").to_dict("records")
     ruta_r = SALIDA / "ritter_tabla1.json"
     if ruta_r.exists():
-        out["historia"] = historia.comparar(out["debut"], of, json.loads(ruta_r.read_text()))
+        out["historia"] = historia.comparar(out["debut"], of, json.loads(ruta_r.read_text(encoding="utf-8")))
     out["beta"] = riesgo.beta(r)
     out["correlaciones"] = riesgo.correlaciones(r)
     out["garch"] = riesgo.garch(r)
     ruta_f = DATOS / "factores.parquet"
     out["factores"] = riesgo.factores(r, pd.read_parquet(ruta_f)) if ruta_f.exists() else {"nota": "sin factores descargados"}
-    sup = yaml.safe_load((RAIZ / "entradas" / "supuestos.yaml").read_text())
+    sup = yaml.safe_load((RAIZ / "entradas" / "supuestos.yaml").read_text(encoding="utf-8"))
     try:
         base = estados.leer()
         out["estados"] = {k: v for k, v in base.items()}
@@ -68,7 +68,7 @@ def main():
         out["dcf"] = {"nota": str(e)}
     SALIDA.mkdir(exist_ok=True)
     # allow_nan=False: un NaN que se cuele detiene la corrida aquí en vez de publicar un archivo que no es JSON válido.
-    (SALIDA / "resumen.json").write_text(json.dumps(out, indent=2, ensure_ascii=False, allow_nan=False))
+    (SALIDA / "resumen.json").write_text(json.dumps(out, indent=2, ensure_ascii=False, allow_nan=False), encoding="utf-8")
     print(json.dumps({k: out[k] for k in ("oferta", "debut", "beta")}, indent=2, ensure_ascii=False))
 
 
