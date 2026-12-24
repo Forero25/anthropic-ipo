@@ -70,11 +70,13 @@ def desde_el_debut(diarios: pd.DataFrame, oferta: dict, mercado="QQQ",
     p = diarios.pivot_table(index=pd.to_datetime(diarios["fecha"]).dt.normalize(), columns="ticker", values="adj_close").sort_index()
     c = diarios[diarios["ticker"] == oferta["ticker"]].assign(fecha=lambda x: pd.to_datetime(x["fecha"]).dt.normalize())
     c = c.set_index("fecha")["close"].sort_index().loc[fecha:]
-    # Yahoo a veces entrega la última sesión sin precio ajustado (o sin la fila del mercado). Sin el Nasdaq-100
-    # esa sesión no se puede comparar: se omite y queda listada, en vez de romper el cálculo o publicar un vacío.
+    # Yahoo a veces entrega la última sesión sin precio ajustado, sin la fila del mercado o, como el 23-dic-2026, con
+    # la fila de ANT sin cierre. Esas sesiones no se pueden comparar: se omiten y quedan listadas, en vez de romper el
+    # cálculo o publicar NaN (que además no es JSON válido y frenó la sincronización del sitio).
     con_mercado = p[mercado].dropna().index if mercado in p else p.index
-    omitidas = [str(f.date()) for f in c.index if f not in con_mercado]
-    c = c[c.index.isin(con_mercado)]
+    validas = c.notna() & c.index.isin(con_mercado)
+    omitidas = [str(f.date()) for f in c.index[~validas]]
+    c = c[validas]
     if c.empty:
         return {}
     previo = p.loc[:fecha - pd.Timedelta(days=1)].iloc[-1]

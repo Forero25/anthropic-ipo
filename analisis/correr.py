@@ -67,7 +67,8 @@ def main():
     except ValueError as e:
         out["dcf"] = {"nota": str(e)}
     SALIDA.mkdir(exist_ok=True)
-    (SALIDA / "resumen.json").write_text(json.dumps(out, indent=2, ensure_ascii=False))
+    # allow_nan=False: un NaN que se cuele detiene la corrida aquí en vez de publicar un archivo que no es JSON válido.
+    (SALIDA / "resumen.json").write_text(json.dumps(out, indent=2, ensure_ascii=False, allow_nan=False))
     print(json.dumps({k: out[k] for k in ("oferta", "debut", "beta")}, indent=2, ensure_ascii=False))
 
 

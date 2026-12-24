@@ -1,5 +1,5 @@
 """Pruebas con datos sintéticos: cada una fija de antemano la respuesta correcta."""
-import io, pathlib, sys, zipfile
+import io, json, pathlib, sys, zipfile
 
 import numpy as np
 import pandas as pd
@@ -242,6 +242,20 @@ def test_desde_el_debut_omite_sesiones_sin_precio_ajustado_del_mercado():
     sin_qqq = pd.concat([d, extra[extra["ticker"] == "ANT"].iloc[[0]]], ignore_index=True)
     r = debut.desde_el_debut(sin_qqq, OF, pares=())
     assert r["sesiones"] == 1 and r["sesiones_omitidas"] == ["2026-11-20"]
+
+
+def test_desde_el_debut_omite_sesiones_sin_cierre_de_ant():
+    # El 24-dic, Yahoo entregó la fila de ANT del 23-dic sin cierre (el mercado sí tenía dato) y resumen.json salió con
+    # NaN en «ultimo»: no es JSON válido y la sincronización del sitio se cayó al leerlo.
+    d = diarios_sinteticos()
+    extra = pd.DataFrame([dict(fecha=pd.Timestamp("2026-11-20"), ticker="ANT", open=12, high=12, low=11, close=11.0, adj_close=11.0, volume=1),
+                          dict(fecha=pd.Timestamp("2026-11-20"), ticker="QQQ", open=98, high=99, low=97, close=99.0, adj_close=99.0, volume=1),
+                          dict(fecha=pd.Timestamp("2026-11-23"), ticker="ANT", open=np.nan, high=np.nan, low=np.nan, close=np.nan, adj_close=np.nan, volume=0),
+                          dict(fecha=pd.Timestamp("2026-11-23"), ticker="QQQ", open=99, high=100, low=98, close=100.0, adj_close=100.0, volume=1)])
+    r = debut.desde_el_debut(pd.concat([d, extra], ignore_index=True), OF, pares=())
+    assert r["sesiones"] == 2 and r["sesiones_omitidas"] == ["2026-11-23"]
+    assert r["ultimo"]["fecha"] == "2026-11-20" and r["ultimo"]["vs_oferta"] == pytest.approx(0.10)
+    json.dumps(r, allow_nan=False)  # sin NaN en ninguna parte
 
 
 def test_quita_la_sesion_en_curso():
