@@ -1,6 +1,6 @@
 {
-  "actualizado": "2026-12-23",
-  "ultimo_dato": "2026-12-22",
+  "actualizado": "2026-12-24",
+  "ultimo_dato": "2026-12-23",
   "oferta": {
     "precio_oferta": 83.0,
     "acciones_ofrecidas": 980000000,
@@ -34,7 +34,7 @@
     "recaudo_oferta_musd": 81340.0
   },
   "desde_el_debut": {
-    "sesiones": 22,
+    "sesiones": 24,
     "serie": [
       {
         "fecha": "2026-11-19",
@@ -189,18 +189,30 @@
         "vs_primer_cierre": 0.52825,
         "mercado": 0.02981,
         "pares_mediana": 0.01757
+      },
+      {
+        "fecha": "2026-12-22",
+        "vs_oferta": 0.66084,
+        "vs_primer_cierre": 0.41865,
+        "mercado": 0.01645,
+        "pares_mediana": 0.02314
+      },
+      {
+        "fecha": "2026-12-23",
+        "vs_oferta": NaN,
+        "vs_primer_cierre": NaN,
+        "mercado": 0.02871,
+        "pares_mediana": 0.02054
       }
     ],
-    "sesiones_omitidas": [
-      "2026-12-22"
-    ],
-    "sesiones_sobre_oferta": 20,
+    "sesiones_omitidas": [],
+    "sesiones_sobre_oferta": 21,
     "ultimo": {
-      "fecha": "2026-12-21",
-      "vs_oferta": 0.78916,
-      "vs_primer_cierre": 0.52825,
-      "mercado": 0.02981,
-      "pares_mediana": 0.01757
+      "fecha": "2026-12-23",
+      "vs_oferta": NaN,
+      "vs_primer_cierre": NaN,
+      "mercado": 0.02871,
+      "pares_mediana": 0.02054
     },
     "min_vs_oferta": -0.01313,
     "max_vs_oferta": 0.86831
@@ -535,6 +547,11 @@
       "fecha": "2026-12-22",
       "vol_anualizada": 0.6911104186148835,
       "n_retornos": 77
+    },
+    {
+      "fecha": "2026-12-23",
+      "vol_anualizada": 0.5241904883829852,
+      "n_retornos": 77
     }
   ],
   "vol_realizada_mercado": [
@@ -651,6 +668,11 @@
     {
       "fecha": "2026-12-22",
       "vol_anualizada": 0.12748609385900503,
+      "n_retornos": 77
+    },
+    {
+      "fecha": "2026-12-23",
+      "vol_anualizada": 0.13492149761738773,
       "n_retornos": 77
     }
   ],
@@ -977,27 +999,27 @@
     }
   },
   "beta": {
-    "n": 21,
-    "beta": 1.0251586065683933,
-    "ee": 0.5955409709441774,
+    "n": 22,
+    "beta": 1.1031284337420486,
+    "ee": 0.592022471719418,
     "ic95": [
-      -0.14210169648219417,
-      2.192418909618981
+      -0.05723561082801076,
+      2.263492478312108
     ],
-    "r2": 0.19083231999648909
+    "r2": 0.20346371959524323
   },
   "correlaciones": {
-    "n": 21,
-    "NVDA": 0.20971113057681365,
-    "MSFT": 0.02245045020320359,
-    "GOOGL": 0.3477873510476947,
-    "AMZN": 0.4199109089763391,
-    "META": 0.14718342390777642,
-    "ORCL": 0.31957794181557264,
-    "QQQ": 0.4368435875648045
+    "n": 22,
+    "NVDA": 0.23427039736601457,
+    "MSFT": 0.010450586223452274,
+    "GOOGL": 0.3404275561611681,
+    "AMZN": 0.36983961481286487,
+    "META": 0.1324929359874654,
+    "ORCL": 0.339377048933867,
+    "QQQ": 0.45106952855989185
   },
   "garch": {
-    "n": 21,
+    "n": 22,
     "nota": "menos de 120 sesiones: un GARCH(1,1) no se estima con tan poca historia"
   },
   "factores": {
