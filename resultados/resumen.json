@@ -1,6 +1,6 @@
 {
   "actualizado": "2026-12-24",
-  "ultimo_dato": "2026-12-23",
+  "ultimo_dato": "2026-12-24",
   "oferta": {
     "precio_oferta": 83.0,
     "acciones_ofrecidas": 980000000,
@@ -34,7 +34,7 @@
     "recaudo_oferta_musd": 81340.0
   },
   "desde_el_debut": {
-    "sesiones": 24,
+    "sesiones": 25,
     "serie": [
       {
         "fecha": "2026-11-19",
@@ -199,23 +199,30 @@
       },
       {
         "fecha": "2026-12-23",
-        "vs_oferta": NaN,
-        "vs_primer_cierre": NaN,
+        "vs_oferta": 0.84229,
+        "vs_primer_cierre": 0.57363,
         "mercado": 0.02871,
-        "pares_mediana": 0.02054
+        "pares_mediana": 0.02302
+      },
+      {
+        "fecha": "2026-12-24",
+        "vs_oferta": 0.89217,
+        "vs_primer_cierre": 0.61624,
+        "mercado": 0.03414,
+        "pares_mediana": 0.03102
       }
     ],
     "sesiones_omitidas": [],
-    "sesiones_sobre_oferta": 21,
+    "sesiones_sobre_oferta": 23,
     "ultimo": {
-      "fecha": "2026-12-23",
-      "vs_oferta": NaN,
-      "vs_primer_cierre": NaN,
-      "mercado": 0.02871,
-      "pares_mediana": 0.02054
+      "fecha": "2026-12-24",
+      "vs_oferta": 0.89217,
+      "vs_primer_cierre": 0.61624,
+      "mercado": 0.03414,
+      "pares_mediana": 0.03102
     },
     "min_vs_oferta": -0.01313,
-    "max_vs_oferta": 0.86831
+    "max_vs_oferta": 0.89217
   },
   "recorrido": {
     "primer_minuto": "11:48",
@@ -465,22 +472,22 @@
     },
     {
       "fecha": "2026-11-30",
-      "vol_anualizada": 0.9316837644733483,
+      "vol_anualizada": 0.9325109714295593,
       "n_retornos": 77
     },
     {
       "fecha": "2026-12-01",
-      "vol_anualizada": 1.0521191346048588,
+      "vol_anualizada": 1.0512402622322394,
       "n_retornos": 77
     },
     {
       "fecha": "2026-12-02",
-      "vol_anualizada": 0.7641803264276898,
+      "vol_anualizada": 0.7636518996879351,
       "n_retornos": 77
     },
     {
       "fecha": "2026-12-03",
-      "vol_anualizada": 0.7799784897512374,
+      "vol_anualizada": 0.7803347260486612,
       "n_retornos": 77
     },
     {
@@ -510,7 +517,7 @@
     },
     {
       "fecha": "2026-12-11",
-      "vol_anualizada": 0.6885911350568488,
+      "vol_anualizada": 0.6885558729760509,
       "n_retornos": 77
     },
     {
@@ -520,7 +527,7 @@
     },
     {
       "fecha": "2026-12-15",
-      "vol_anualizada": 0.728717435938097,
+      "vol_anualizada": 0.7285953560784622,
       "n_retornos": 77
     },
     {
@@ -530,7 +537,7 @@
     },
     {
       "fecha": "2026-12-17",
-      "vol_anualizada": 0.5039395093927426,
+      "vol_anualizada": 0.5032419151575702,
       "n_retornos": 77
     },
     {
@@ -540,18 +547,23 @@
     },
     {
       "fecha": "2026-12-21",
-      "vol_anualizada": 0.7702369133091347,
+      "vol_anualizada": 0.7699136280929589,
       "n_retornos": 77
     },
     {
       "fecha": "2026-12-22",
-      "vol_anualizada": 0.6911104186148835,
+      "vol_anualizada": 0.6912431513612239,
       "n_retornos": 77
     },
     {
       "fecha": "2026-12-23",
       "vol_anualizada": 0.5241904883829852,
       "n_retornos": 77
+    },
+    {
+      "fecha": "2026-12-24",
+      "vol_anualizada": 0.4882671075606283,
+      "n_retornos": 41
     }
   ],
   "vol_realizada_mercado": [
@@ -582,32 +594,32 @@
     },
     {
       "fecha": "2026-11-27",
-      "vol_anualizada": 0.1852221542408101,
+      "vol_anualizada": 0.18536124446574054,
       "n_retornos": 41
     },
     {
       "fecha": "2026-11-30",
-      "vol_anualizada": 0.17805389426457444,
+      "vol_anualizada": 0.17804952005754437,
       "n_retornos": 77
     },
     {
       "fecha": "2026-12-01",
-      "vol_anualizada": 0.1710025570306505,
+      "vol_anualizada": 0.17090053674319447,
       "n_retornos": 77
     },
     {
       "fecha": "2026-12-02",
-      "vol_anualizada": 0.16523748998270252,
+      "vol_anualizada": 0.16528026271281368,
       "n_retornos": 77
     },
     {
       "fecha": "2026-12-03",
-      "vol_anualizada": 0.18703555339346017,
+      "vol_anualizada": 0.18706057340834154,
       "n_retornos": 77
     },
     {
       "fecha": "2026-12-04",
-      "vol_anualizada": 0.22413545545638078,
+      "vol_anualizada": 0.22412582846948964,
       "n_retornos": 77
     },
     {
@@ -622,58 +634,63 @@
     },
     {
       "fecha": "2026-12-09",
-      "vol_anualizada": 0.23049917706816941,
+      "vol_anualizada": 0.23050550174973022,
       "n_retornos": 77
     },
     {
       "fecha": "2026-12-10",
-      "vol_anualizada": 0.26632345718029715,
+      "vol_anualizada": 0.26632501403523773,
       "n_retornos": 77
     },
     {
       "fecha": "2026-12-11",
-      "vol_anualizada": 0.2019291893643212,
+      "vol_anualizada": 0.2019512872790979,
       "n_retornos": 77
     },
     {
       "fecha": "2026-12-14",
-      "vol_anualizada": 0.21262839341120435,
+      "vol_anualizada": 0.21249188334267943,
       "n_retornos": 77
     },
     {
       "fecha": "2026-12-15",
-      "vol_anualizada": 0.22636485297891623,
+      "vol_anualizada": 0.22641593795394718,
       "n_retornos": 77
     },
     {
       "fecha": "2026-12-16",
-      "vol_anualizada": 0.22705192611957603,
+      "vol_anualizada": 0.2263704345232144,
       "n_retornos": 77
     },
     {
       "fecha": "2026-12-17",
-      "vol_anualizada": 0.12656200357688863,
+      "vol_anualizada": 0.12681633711236676,
       "n_retornos": 77
     },
     {
       "fecha": "2026-12-18",
-      "vol_anualizada": 0.14832493262157848,
+      "vol_anualizada": 0.1483519403166309,
       "n_retornos": 77
     },
     {
       "fecha": "2026-12-21",
-      "vol_anualizada": 0.13874243824157056,
+      "vol_anualizada": 0.13875050831851007,
       "n_retornos": 77
     },
     {
       "fecha": "2026-12-22",
-      "vol_anualizada": 0.12748609385900503,
+      "vol_anualizada": 0.12753446496763796,
       "n_retornos": 77
     },
     {
       "fecha": "2026-12-23",
       "vol_anualizada": 0.13492149761738773,
       "n_retornos": 77
+    },
+    {
+      "fecha": "2026-12-24",
+      "vol_anualizada": 0.05989041984655275,
+      "n_retornos": 41
     }
   ],
   "historia": {
@@ -999,27 +1016,27 @@
     }
   },
   "beta": {
-    "n": 22,
-    "beta": 1.1031284337420486,
-    "ee": 0.592022471719418,
+    "n": 24,
+    "beta": 1.1540024116159935,
+    "ee": 0.6131955751983401,
     "ic95": [
-      -0.05723561082801076,
-      2.263492478312108
+      -0.0478609157727532,
+      2.35586573900474
     ],
-    "r2": 0.20346371959524323
+    "r2": 0.20590002409640995
   },
   "correlaciones": {
-    "n": 22,
-    "NVDA": 0.23427039736601457,
-    "MSFT": 0.010450586223452274,
-    "GOOGL": 0.3404275561611681,
-    "AMZN": 0.36983961481286487,
-    "META": 0.1324929359874654,
-    "ORCL": 0.339377048933867,
-    "QQQ": 0.45106952855989185
+    "n": 24,
+    "NVDA": 0.25391046526836025,
+    "MSFT": 0.028205655794746813,
+    "GOOGL": 0.3160792461216923,
+    "AMZN": 0.3506742504086552,
+    "META": 0.10190800457760002,
+    "ORCL": 0.3181464456164014,
+    "QQQ": 0.4537620787333491
   },
   "garch": {
-    "n": 22,
+    "n": 24,
     "nota": "menos de 120 sesiones: un GARCH(1,1) no se estima con tan poca historia"
   },
   "factores": {
