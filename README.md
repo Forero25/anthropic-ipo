@@ -5,14 +5,14 @@ Anthropic, la empresa que desarrolla Claude, empezó a cotizar en el Nasdaq el 1
 ## Resultado
 
 <!-- resultado:inicio -->
-Cifras de `resultados/resumen.json` (datos hasta el 29 de diciembre de 2026; el flujo las recalcula cada día hábil, así que las de «Desde el debut» cambian).
+Cifras de `resultados/resumen.json` (datos hasta el 30 de diciembre de 2026; el flujo las recalcula cada día hábil, así que las de «Desde el debut» cambian).
 
 - **Oferta.** 980 millones de acciones a US$83, por encima del rango indicativo de US$70 a US$78: un recaudo de 81.340 millones de dólares, según el prospecto final (424B4) y cruzado con la prensa.
 - **Primer día.** Abrió en US$111,50 (34,3 % sobre la oferta) y cerró en US$97,17: una subida de 17,1 %, o de 19,3 % descontando el Nasdaq-100, que cayó 2,2 % ese día. Quedaron 13.887 millones de dólares sobre la mesa.
 - **Frente a la historia** (tabla 1 de Ritter, 1980-2025). Solo cuatro años completos, con todas sus salidas a bolsa, dejaron más dinero sobre la mesa (1999, 2000, 2020, 2021) y solo uno recaudó más (2021). ANT sola recaudó 2,1 veces lo de las 90 salidas de 2025. Su retorno del primer día queda por debajo del promedio histórico ponderado (19,0 %).
-- **Desde el debut.** Tras 27 sesiones, la acción está 81,1 % sobre el precio de oferta y 54,7 % sobre el primer cierre; desde la víspera del debut, el Nasdaq-100 va 2,5 % y la mediana de seis pares 1,2 %. Cerró por encima del precio de oferta en 25 de las 27.
+- **Desde el debut.** Tras 28 sesiones, la acción está 84,8 % sobre el precio de oferta y 57,8 % sobre el primer cierre; desde la víspera del debut, el Nasdaq-100 va 1,7 % y la mediana de seis pares −0,2 %. Cerró por encima del precio de oferta en 26 de las 28.
 - **Valoración.** Con los supuestos de `entradas/supuestos.yaml` y las cifras base del prospecto, el DCF da un valor mediano de US$47,22 por acción (90 % de las simulaciones entre US$22,12 y US$133,62) frente al cierre del primer día, US$97,17; el 11,6 % de las simulaciones supera ese precio. Para justificarlo con el resto de supuestos en su valor central, las ventas tendrían que crecer 258 % el primer año. Es una lectura de los supuestos, no un precio objetivo.
-- **Riesgo.** Con 26 retornos diarios ya se estima la beta frente al Nasdaq-100: 1,19, con un intervalo de 95 % que va de 0,00 a 2,37 (R² de 0,21). Ya descarta que no siga al mercado, pero no que lo amplifique al doble. Entre los pares, la correlación diaria más alta es con AMZN (0,35) y la más baja con MSFT (0,03).
+- **Riesgo.** Con 27 retornos diarios ya se estima la beta frente al Nasdaq-100: 1,18, con un intervalo de 95 % que va de 0,00 a 2,36 (R² de 0,21). Con tan poca historia no distingue a ANT de una acción que no sigue al mercado ni de una que lo amplifica al doble. Entre los pares, la correlación diaria más alta es con AMZN (0,35) y la más baja con MSFT (0,03).
 - **Todavía no** se estiman el GARCH (desde 120 sesiones) ni los factores (desde 60 sesiones con factores publicados).
 <!-- resultado:fin -->
 
